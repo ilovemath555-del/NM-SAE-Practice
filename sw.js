@@ -1,4 +1,4 @@
-const C='sae-v3',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-512.png','img/nmj.jpg','img/node.jpg','img/dgc.jpg','img/plexus.jpg'];
+const C='sae-v4',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-512.png','img/nmj.jpg','img/node.jpg','img/dgc.jpg','img/plexus.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 // Pages: try the network first so updates arrive, fall back to the cache offline. Other files: cache first.
